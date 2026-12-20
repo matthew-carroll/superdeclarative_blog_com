@@ -2,6 +2,7 @@
 title: Séance: Summon Mac Windows
 date: November 22, 2026
 excerpt: Black magic to save and restore Mac windows in a Space.
+draft: true
 ---
 
 Projects use so many windows: IDE, browser tabs, Finder, terminal, etc.

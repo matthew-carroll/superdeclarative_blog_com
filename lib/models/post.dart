@@ -14,6 +14,7 @@ class BlogPost {
   final String excerpt;
   final String content;
   final List<BlogPostHeading> headings;
+  final String? headerImage;
   final bool draft;
 
   const BlogPost({
@@ -23,6 +24,7 @@ class BlogPost {
     required this.excerpt,
     required this.content,
     required this.headings,
+    this.headerImage,
     this.draft = false,
   });
 

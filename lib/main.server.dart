@@ -77,6 +77,10 @@ void main() {
             'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500;1,8..60,600&display=swap',
       ),
       script(
+        src: 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js',
+        defer: true,
+      ),
+      script(
         content: '''
 (function() {
   // The visitor chooses light, dark or system, and system is the default. System

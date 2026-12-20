@@ -20,6 +20,7 @@ void compilePosts() {
     String title = '';
     String date = '';
     String excerpt = '';
+    String? headerImage;
     bool draft = false;
     final bodyLines = <String>[];
     
@@ -27,7 +28,7 @@ void compilePosts() {
     int delimiterCount = 0;
     
     for (final line in lines) {
-      if (line.trim() == '---') {
+      if (delimiterCount < 2 && line.trim() == '---') {
         inFrontmatter = delimiterCount == 0;
         delimiterCount++;
         continue;
@@ -40,6 +41,12 @@ void compilePosts() {
           date = line.substring(5).trim();
         } else if (line.startsWith('excerpt:')) {
           excerpt = line.substring(8).trim();
+        } else if (line.startsWith('image:')) {
+          final val = line.substring(6).trim();
+          if (val.isNotEmpty) headerImage = val;
+        } else if (line.startsWith('headerImage:')) {
+          final val = line.substring(12).trim();
+          if (val.isNotEmpty) headerImage = val;
         } else if (line.startsWith('draft:')) {
           draft = line.substring(6).trim().toLowerCase() == 'true';
         }
@@ -49,7 +56,7 @@ void compilePosts() {
     }
     
     final markdownBody = bodyLines.join('\n');
-    final htmlBody = md.markdownToHtml(markdownBody);
+    final htmlBody = _compileMarkdownBody(markdownBody);
 
     // Inject IDs into H2 and H3 headings and extract them in order
     final headingRegex = RegExp(r'<(h2|h3)>(.*?)</\1>');
@@ -73,6 +80,7 @@ void compilePosts() {
       date: date,
       publishedDate: parsePublicationDate(date),
       excerpt: excerpt,
+      headerImage: headerImage,
       draft: draft,
       htmlBodyWithIds: htmlBodyWithIds,
       headings: headings,
@@ -98,13 +106,14 @@ void compilePosts() {
   buffer.writeln('// GENERATED CODE - DO NOT MODIFY BY HAND');
   buffer.writeln('import \'post.dart\';');
   buffer.writeln();
-  buffer.writeln('const List<BlogPost> mockPosts = [');
+  buffer.writeln('List<BlogPost> get mockPosts => [');
 
   for (final post in parsedPosts) {
     // Escape single quotes for Dart string literal
     final escapedTitle = post.title.replaceAll("'", "\\'");
     final escapedDate = post.date.replaceAll("'", "\\'");
     final escapedExcerpt = post.excerpt.replaceAll("'", "\\'");
+    final escapedHeaderImage = post.headerImage?.replaceAll("'", "\\'");
     final escapedHtmlBody = post.htmlBodyWithIds.replaceAll("'", "\\'").replaceAll(r'$', '\\\$');
 
     buffer.writeln('  BlogPost(');
@@ -112,6 +121,9 @@ void compilePosts() {
     buffer.writeln('    title: \'$escapedTitle\',');
     buffer.writeln('    date: \'$escapedDate\',');
     buffer.writeln('    excerpt: \'$escapedExcerpt\',');
+    if (escapedHeaderImage != null) {
+      buffer.writeln('    headerImage: \'$escapedHeaderImage\',');
+    }
     if (post.draft) {
       buffer.writeln('    draft: true,');
     }
@@ -147,6 +159,7 @@ class _CompiledPost {
   final String date;
   final DateTime? publishedDate;
   final String excerpt;
+  final String? headerImage;
   final bool draft;
   final String htmlBodyWithIds;
   final List<_ParsedHeading> headings;
@@ -157,6 +170,7 @@ class _CompiledPost {
     required this.date,
     required this.publishedDate,
     required this.excerpt,
+    required this.headerImage,
     required this.draft,
     required this.htmlBodyWithIds,
     required this.headings,
@@ -169,3 +183,161 @@ class _ParsedHeading {
 
   _ParsedHeading(this.text, this.level);
 }
+
+final _featureOpenRegex = RegExp(
+  r'^:::\s*feature-(left|right)(?:\s+(\S+)(?:\s+"([^"]*)")?)?\s*$',
+);
+final _featureCloseRegex = RegExp(r'^:::\s*$');
+final _firstPostFigureRegex = RegExp(
+  r'<figure class="post-figure[^"]*">(.*?)</figure>',
+  dotAll: true,
+);
+final _standaloneImageParagraphRegex = RegExp(
+  r'<p>\s*(<img\s+[^>]+?/?>)\s*(?:\{\s*([^}]+?)\s*\})?\s*</p>',
+);
+final _imgTitleAttrRegex = RegExp(r'\s+title="([^"]*)"');
+
+/// Compiles Markdown body while supporting fenced feature sections:
+///
+/// ```markdown
+/// ::: feature-left
+/// ![Alt text](/images/shot.png)
+///
+/// ## Feature Heading
+///
+/// Body copy that wraps around the image and flows back to full width below it.
+/// :::
+/// ```
+///
+/// Use `feature-right` to float the image on the right. Alternatively, pass the
+/// image path directly on the opening fence:
+/// `::: feature-left /images/shot.png "Optional caption"`
+String _compileMarkdownBody(String markdownBody) {
+  final lines = markdownBody.split('\n');
+  final output = StringBuffer();
+  final normalBuffer = <String>[];
+
+  void flushNormal() {
+    if (normalBuffer.isEmpty) return;
+    final chunk = normalBuffer.join('\n');
+    normalBuffer.clear();
+    if (chunk.trim().isEmpty) return;
+    output.writeln(_transformImageFigures(md.markdownToHtml(chunk)));
+  }
+
+  bool inCodeFence = false;
+  int i = 0;
+  while (i < lines.length) {
+    final line = lines[i];
+    final trimmed = line.trim();
+
+    if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
+      inCodeFence = !inCodeFence;
+      normalBuffer.add(line);
+      i++;
+      continue;
+    }
+
+    if (!inCodeFence) {
+      final openMatch = _featureOpenRegex.firstMatch(trimmed);
+      if (openMatch != null) {
+        flushNormal();
+        final side = openMatch.group(1)!; // 'left' or 'right'
+        final inlineImgSrc = openMatch.group(2);
+        final inlineCaption = openMatch.group(3);
+
+        final innerLines = <String>[];
+        bool innerCodeFence = false;
+        i++;
+        while (i < lines.length) {
+          final innerLine = lines[i];
+          final innerTrimmed = innerLine.trim();
+          if (innerTrimmed.startsWith('```') || innerTrimmed.startsWith('~~~')) {
+            innerCodeFence = !innerCodeFence;
+            innerLines.add(innerLine);
+            i++;
+            continue;
+          }
+          if (!innerCodeFence && _featureCloseRegex.hasMatch(innerTrimmed)) {
+            i++;
+            break;
+          }
+          innerLines.add(innerLine);
+          i++;
+        }
+
+        var innerHtml = _transformImageFigures(md.markdownToHtml(innerLines.join('\n')));
+        String mediaHtml = '';
+
+        if (inlineImgSrc != null && inlineImgSrc.isNotEmpty) {
+          final captionHtml = (inlineCaption != null && inlineCaption.trim().isNotEmpty)
+              ? '<figcaption>${inlineCaption.trim()}</figcaption>'
+              : '';
+          mediaHtml = '<figure class="feature-media"><img src="$inlineImgSrc" alt="" />$captionHtml</figure>';
+        } else {
+          final figureMatch = _firstPostFigureRegex.firstMatch(innerHtml);
+          if (figureMatch != null) {
+            mediaHtml = '<figure class="feature-media">${figureMatch.group(1)!}</figure>';
+            innerHtml = innerHtml.replaceFirst(_firstPostFigureRegex, '').trim();
+          }
+        }
+
+        output.writeln('<div class="feature-section feature-$side">');
+        if (mediaHtml.isNotEmpty) {
+          output.writeln(mediaHtml);
+        }
+        output.writeln('<div class="feature-body">');
+        output.writeln(innerHtml);
+        output.writeln('</div>');
+        output.writeln('</div>');
+        continue;
+      }
+    }
+
+    normalBuffer.add(line);
+    i++;
+  }
+
+  flushNormal();
+  return output.toString();
+}
+
+/// Converts standalone Markdown image paragraphs into `<figure>` blocks.
+///
+/// Supports optional attribute modifiers right after the image, e.g.:
+///   `![Alt text](/images/shot.png){.wide}`
+///   `![Alt text](/images/shot.png "Caption text"){.wide}`
+String _transformImageFigures(String html) {
+  return html.replaceAllMapped(_standaloneImageParagraphRegex, (match) {
+    var imgTag = match.group(1)!;
+    final rawAttrs = match.group(2);
+
+    final classes = <String>['post-figure'];
+    if (rawAttrs != null && rawAttrs.trim().isNotEmpty) {
+      for (final rawToken in rawAttrs.trim().split(RegExp(r'\s+'))) {
+        final token = rawToken.startsWith('.') ? rawToken.substring(1) : rawToken;
+        if (token == 'wide') {
+          classes.add('post-figure-wide');
+        }
+      }
+    }
+
+    String? caption;
+    final titleMatch = _imgTitleAttrRegex.firstMatch(imgTag);
+    if (titleMatch != null) {
+      final rawTitle = titleMatch.group(1)!.trim();
+      if (rawTitle.isNotEmpty) {
+        caption = rawTitle;
+      }
+      imgTag = imgTag.replaceFirst(_imgTitleAttrRegex, '');
+    }
+
+    if (!imgTag.contains('loading=')) {
+      imgTag = imgTag.replaceFirst(RegExp(r'\s*/?>$'), ' loading="lazy" decoding="async" />');
+    }
+
+    final captionHtml = caption != null ? '<figcaption>$caption</figcaption>' : '';
+    return '<figure class="${classes.join(' ')}">$imgTag$captionHtml</figure>';
+  });
+}
+

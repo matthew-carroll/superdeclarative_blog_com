@@ -2,10 +2,12 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
+import 'components/contact_dialog.dart';
 import 'components/footer.dart';
 import 'components/header.dart';
 import 'pages/about.dart';
 import 'pages/home.dart';
+import 'pages/music_video_maker_post_page.dart';
 import 'pages/post_page.dart';
 import 'models/post.dart';
 
@@ -32,10 +34,13 @@ class App extends StatelessComponent {
           Route(
             path: '/post/${post.id}',
             title: post.title,
-            builder: (context, state) => PostPage(id: post.id),
+            builder: (context, state) => post.id == 'music-video-maker-create-youtube-music-videos'
+                ? MusicVideoMakerPostPage(id: post.id)
+                : PostPage(id: post.id),
           ),
       ]),
       Footer(),
+      const ContactDialog(),
     ]);
   }
 
