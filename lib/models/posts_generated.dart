@@ -1,12 +1,111 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'post.dart';
 
-const List<BlogPost> mockPosts = [
+List<BlogPost> get mockPosts => [
+  BlogPost(
+    id: 'music-video-maker-create-youtube-music-videos',
+    title: 'Music Video Maker: Create YouTube Music Videos',
+    date: 'December 20, 2026',
+    excerpt: 'Quickly produce your YouTube vibe',
+    headerImage: '/images/music-video-maker-hero.webp',
+    content: '''<p>Background music videos are popular on YouTube. They feature a looping video combined with a playlist of songs. I\'m experimenting with creating these videos using AI generated songs.</p>
+<div class="mvm-video-embed">
+<iframe
+src="https://www.youtube.com/embed/4Nt44OR2TYo"
+title="Christmas 1995 — Christmas Day background music video"
+loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+referrerpolicy="strict-origin-when-cross-origin"
+allowfullscreen>
+</iframe>
+</div>
+<p>Background music videos are extremely simple. Loop a video with a series of songs for audio. But traditional video editing apps make it unnecessarily complicated and difficult.</p>
+<figure class="post-figure post-figure-wide"><img src="/images/music-video-maker-premiere.webp" alt="Adobe Premiere Pro timeline looping a single video clip over a playlist of songs" loading="lazy" decoding="async" /><figcaption>Assembling a playlist video in Adobe Premiere Pro</figcaption></figure>
+<p>I decided to build a Mac desktop app, specifically designed to produce these videos. It\'s called Music Video Maker, and this is how I designed it.</p>
+<hr />
+
+<div class="feature-section feature-left">
+<figure class="feature-media"><img src="/images/music-video-maker-hero.webp" alt="Music Video Maker launch window showing New Project, Open, and Recent Projects" loading="lazy" decoding="async" /></figure>
+<div class="feature-body">
+<h2 id="launch-window-for-multiple-projects">Launch Window for Multiple Projects</h2>
+<p>This app will be used to create many videos over time. As a multi-project app, Music Video Maker starts with a dedicated launch screen. The user can start a new project, open an existing project from a file, or quickly open a recent project.</p>
+</div>
+</div>
+<div class="feature-section feature-right">
+<figure class="feature-media"><img src="/images/music-video-maker-new-project.webp" alt="Music Video Maker empty project window prompting for a looping video and song playlist" loading="lazy" decoding="async" /></figure>
+<div class="feature-body">
+<h2 id="new-project">New Project</h2>
+<p>We know what comprises a music video. It\'s a looping video, and a playlist of songs. The user is prompted for exactly those items in a new, empty project window.</p>
+</div>
+</div>
+<div class="feature-section feature-left">
+<figure class="feature-media"><img src="/images/music-video-maker-playlist.webp" alt="Music Video Maker song playlist with drag-and-drop handles, timestamps, and durations" loading="lazy" decoding="async" /></figure>
+<div class="feature-body">
+<h2 id="easy-song-reordering">Easy Song Re-Ordering</h2>
+<p>One of the most annoying issues when assembling a music video in Premiere is re-ordering songs. A music video is basically a DJ set. Song order is critical. I want it to be as easy to re-arrange songs in a music video, as it is for a DJ to re-arrange songs in a set.</p>
+<p>Music Video Maker assembles the video from a standard song playlist. Add whatever songs you want, then re-arrange them with drag and drop.</p>
+</div>
+</div>
+<div class="feature-section feature-right">
+<figure class="feature-media"><img src="/images/music-video-maker-energy.webp" alt="Music Video Maker energy curve chart and song audio waveforms along the timeline" loading="lazy" decoding="async" /></figure>
+<div class="feature-body">
+<h2 id="design-your-energy">Design Your Energy</h2>
+<p>Related to song order is playlist energy. Some genres, like Techno, need to move crowd energy up and down throughout the set.</p>
+<p>To help control crowd energy, Music Video Maker includes a chart of relative energy changes throughout the playlist. Higher BPM and louder music is higher, slower BPM and quieter music is lower.</p>
+</div>
+</div>
+<div class="feature-section feature-left">
+<figure class="feature-media"><img src="/images/music-video-maker-youtube-export.webp" alt="Music Video Maker Publish to YouTube sheet with thumbnail picker, title, disclosures, and auto-generated chapter timestamps" loading="lazy" decoding="async" /></figure>
+<div class="feature-body">
+<h2 id="export-to-youtube">Export to YouTube</h2>
+<p>The goal of Music Video Maker is to get music videos onto YouTube faster. It should be no surprise that it includes direct YouTube publishing.</p>
+<p>Music Video Maker lets the user set the title, choose a thumbnail, add a description, and even auto-generates YouTube chapters for every song in the playlist.</p>
+</div>
+</div>
+<hr />
+<h2 id="in-production">In Production</h2>
+<p>I\'m using Music Video Maker to produce videos for my LoFi Holiday Vibes channel. Check it out.</p>
+<a class="mvm-yt-channel-card" href="https://www.youtube.com/@LofiHolidayVibes" target="_blank" rel="noopener noreferrer">
+<div class="mvm-yt-banner">
+<img src="/images/lofi-holiday-vibes-banner.webp" alt="Lo-Fi Holiday Vibes YouTube channel banner" width="1360" height="225" loading="lazy" decoding="async" />
+</div>
+<div class="mvm-yt-body">
+<div class="mvm-yt-identity">
+<img class="mvm-yt-avatar" src="/images/lofi-holiday-vibes-avatar.webp" alt="Lofi Holiday Vibes channel avatar" width="160" height="160" loading="lazy" decoding="async" />
+<div class="mvm-yt-meta">
+<span class="mvm-yt-name">Lofi Holiday Vibes</span>
+<span class="mvm-yt-handle">@LofiHolidayVibes · YouTube</span>
+</div>
+</div>
+<span class="mvm-yt-cta">
+<svg width="18" height="13" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+<rect width="28" height="20" rx="5" fill="#FF0033" />
+<path d="M11.5 6L18.5 10L11.5 14V6Z" fill="#FFFFFF" />
+</svg>
+<span>Visit Channel ↗</span>
+</span>
+</div>
+</a>
+<h2 id="like-what-you-see">Like What You See?</h2>
+<p>If you like my approach to product design, <a href="#contact">reach out</a> to see if I can help your team as a Product Manager, Product Designer, or Forward Deployed Engineer.</p>
+
+''',
+    headings: const [
+      BlogPostHeading(text: 'Launch Window for Multiple Projects', level: 2),
+      BlogPostHeading(text: 'New Project', level: 2),
+      BlogPostHeading(text: 'Easy Song Re-Ordering', level: 2),
+      BlogPostHeading(text: 'Design Your Energy', level: 2),
+      BlogPostHeading(text: 'Export to YouTube', level: 2),
+      BlogPostHeading(text: 'In Production', level: 2),
+      BlogPostHeading(text: 'Like What You See?', level: 2),
+    ],
+  ),
   BlogPost(
     id: 'seance-summon-mac-windows',
     title: 'Séance: Summon Mac Windows',
     date: 'November 22, 2026',
     excerpt: 'Black magic to save and restore Mac windows in a Space.',
+    draft: true,
     content: '''<p>Projects use so many windows: IDE, browser tabs, Finder, terminal, etc.</p>
 <p>I work on so many projects. I fill a Mac Space with windows for one project, and then I open more spaces and do it again for more projects.</p>
 <p>Pretty soon I\'m sinking Gigabytes of memory, and half my CPU, just to maintain a dozen Mac Spaces filled with windows. If I close the windows, I\'ll forget what was open, and I don\'t want to spend time re-arranging all those windows, anyway. So they just keep adding up.</p>
@@ -78,6 +177,7 @@ process.</p>
 <p>Séance, and summoning, informed the color scheme, app icon, and the visual effects used to close and summon windows.</p>
 <h2 id="sance-is-publicly-available">Séance is Publicly Available</h2>
 <p>You can try Séance for yourself. It\'s free to <a href="https://seance.randomwalk.design" target="_blank">download</a> and use.</p>
+
 ''',
     headings: const [
       BlogPostHeading(text: 'App Form Factor', level: 2),
@@ -272,6 +372,7 @@ notification into an immediate irritation.</p>
 <p>I had to push the LLM a few times to get the notification positioned somewhere better. We ended
 up placing it at the top of the screen. The top position still covered the settings button, but
 that button is hardly ever pressed, so not a big deal.</p>
+
 ''',
     headings: const [
       BlogPostHeading(text: 'Software Engineer Hat vs. Product Engineer Hat', level: 2),
@@ -317,6 +418,7 @@ that button is hardly ever pressed, so not a big deal.</p>
 <li>YouTube: <a href="https://www.youtube.com/@SuperDeclarative">@SuperDeclarative</a></li>
 <li>OSS Development: <a href="https://flutterbountyhunters.com">Flutter Bounty Hunters</a></li>
 </ul>
+
 ''',
     headings: const [
       BlogPostHeading(text: 'Random Walk Design', level: 3),

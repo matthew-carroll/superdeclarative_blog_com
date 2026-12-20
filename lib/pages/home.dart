@@ -35,7 +35,7 @@ class Home extends StatelessComponent {
           div(classes: 'home-hero-text', [
             span(classes: 'home-hero-category', [.text('Matt Carroll')]),
             h1(classes: 'hero-title', [
-              .text('Product Designs'),
+              .text('Product Design'),
             ]),
             p(classes: 'hero-subtitle', [
               .text(
@@ -51,20 +51,34 @@ class Home extends StatelessComponent {
         if (featuredPost != null) ...[
           div(classes: 'feed-section-label', [.text('Latest')]),
           a(href: '/post/${featuredPost.id}', classes: 'story-featured-link', [
-            article(classes: 'story-featured', [
-              if (featuredPost.date.isNotEmpty)
-                div(classes: 'story-author-row', [
-                  span(classes: 'story-meta', [.text(featuredPost.date)]),
+            article(
+              classes: featuredPost.headerImage != null ? 'story-featured has-thumb' : 'story-featured',
+              [
+                if (featuredPost.headerImage != null)
+                  div(classes: 'story-thumb-wrap', [
+                    img(
+                      src: featuredPost.headerImage!,
+                      alt: featuredPost.title,
+                      classes: 'story-thumb',
+                      attributes: const {'loading': 'lazy', 'decoding': 'async'},
+                    ),
+                  ]),
+                div(classes: 'story-copy', [
+                  if (featuredPost.date.isNotEmpty)
+                    div(classes: 'story-author-row', [
+                      span(classes: 'story-meta', [.text(featuredPost.date)]),
+                    ]),
+                  h2(classes: 'story-featured-title', [
+                    .text(featuredPost.title),
+                  ]),
+                  p(classes: 'story-featured-excerpt', [.text(featuredPost.excerpt)]),
+                  div(classes: 'story-footer-row', [
+                    span(classes: 'story-meta', [.text('${estimateReadingMinutes(featuredPost.content)} min read')]),
+                    span(classes: 'story-read-link', [.text('Read →')]),
+                  ]),
                 ]),
-              h2(classes: 'story-featured-title', [
-                .text(featuredPost.title),
-              ]),
-              p(classes: 'story-featured-excerpt', [.text(featuredPost.excerpt)]),
-              div(classes: 'story-footer-row', [
-                span(classes: 'story-meta', [.text('${estimateReadingMinutes(featuredPost.content)} min read')]),
-                span(classes: 'story-read-link', [.text('Read →')]),
-              ]),
-            ]),
+              ],
+            ),
           ]),
         ],
 
@@ -73,20 +87,34 @@ class Home extends StatelessComponent {
           div(classes: 'story-list', [
             for (final post in recentPosts)
               a(href: '/post/${post.id}', classes: 'story-row-link', [
-                article(classes: 'story-row', [
-                  if (post.date.isNotEmpty)
-                    div(classes: 'story-author-row', [
-                      span(classes: 'story-meta', [.text(post.date)]),
+                article(
+                  classes: post.headerImage != null ? 'story-row has-thumb' : 'story-row',
+                  [
+                    if (post.headerImage != null)
+                      div(classes: 'story-thumb-wrap', [
+                        img(
+                          src: post.headerImage!,
+                          alt: post.title,
+                          classes: 'story-thumb',
+                          attributes: const {'loading': 'lazy', 'decoding': 'async'},
+                        ),
+                      ]),
+                    div(classes: 'story-copy', [
+                      if (post.date.isNotEmpty)
+                        div(classes: 'story-author-row', [
+                          span(classes: 'story-meta', [.text(post.date)]),
+                        ]),
+                      h3(classes: 'story-row-title', [
+                        .text(post.title),
+                      ]),
+                      p(classes: 'story-row-excerpt', [.text(post.excerpt)]),
+                      div(classes: 'story-footer-row', [
+                        span(classes: 'story-meta', [.text('${estimateReadingMinutes(post.content)} min read')]),
+                        span(classes: 'story-read-link', [.text('Read →')]),
+                      ]),
                     ]),
-                  h3(classes: 'story-row-title', [
-                    .text(post.title),
-                  ]),
-                  p(classes: 'story-row-excerpt', [.text(post.excerpt)]),
-                  div(classes: 'story-footer-row', [
-                    span(classes: 'story-meta', [.text('${estimateReadingMinutes(post.content)} min read')]),
-                    span(classes: 'story-read-link', [.text('Read →')]),
-                  ]),
-                ]),
+                  ],
+                ),
               ]),
           ]),
         ],
@@ -241,7 +269,7 @@ class Home extends StatelessComponent {
 
     // ---------------- MEDIUM-STYLE FEED ----------------
     css('.home-feed').styles(
-      maxWidth: 720.px,
+      maxWidth: 840.px,
       width: 100.percent,
       padding: Padding.fromLTRB(24.px, 52.px, 24.px, 96.px),
       display: .flex,
@@ -270,16 +298,51 @@ class Home extends StatelessComponent {
     ),
     css('.story-featured').styles(
       position: .relative(),
-      padding: Padding.all(32.px),
+      padding: Padding.all(28.px),
       radius: .all(.circular(16.px)),
       backgroundColor: bgElevated,
       border: Border.all(color: borderSubtle, width: 1.px, style: BorderStyle.solid),
       display: .flex,
       flexDirection: .column,
       raw: {
+        'gap': '24px',
         'background': 'var(--featured-bg)',
         'box-shadow': 'var(--featured-shadow)',
         'transition': 'border-color 200ms ease, background 220ms ease',
+      },
+    ),
+    css('.story-thumb-wrap').styles(
+      width: 100.percent,
+      raw: {
+        'flex-shrink': '0',
+      },
+    ),
+    css('.story-thumb').styles(
+      width: 100.percent,
+      display: .block,
+      radius: .all(.circular(8.px)),
+      raw: {
+        'height': 'auto',
+        'filter': 'drop-shadow(0 10px 22px rgba(0, 0, 0, 0.36))',
+        'transition': 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    ),
+    css('html[data-theme="light"] .story-thumb').styles(
+      raw: {
+        'filter': 'drop-shadow(0 8px 18px rgba(20, 20, 22, 0.14))',
+      },
+    ),
+    css('.story-featured-link:hover .story-thumb, .story-row-link:hover .story-thumb').styles(
+      raw: {
+        'transform': 'translateY(-2px) scale(1.015)',
+      },
+    ),
+    css('.story-copy').styles(
+      display: .flex,
+      flexDirection: .column,
+      raw: {
+        'flex': '1 1 0%',
+        'min-width': '0',
       },
     ),
     css('.story-featured-link:hover .story-featured').styles(
@@ -325,7 +388,7 @@ class Home extends StatelessComponent {
     ),
     css('.story-featured-title').styles(
       fontFamily: fontSans,
-      fontSize: 28.px,
+      fontSize: 26.px,
       fontWeight: FontWeight.w700,
       lineHeight: 1.2.em,
       letterSpacing: (-0.7).px,
@@ -384,6 +447,9 @@ class Home extends StatelessComponent {
       ),
       display: .flex,
       flexDirection: .column,
+      raw: {
+        'gap': '20px',
+      },
     ),
     css('.story-row-title').styles(
       fontFamily: fontSans,
@@ -414,10 +480,34 @@ class Home extends StatelessComponent {
     // Responsive
     css.media(MediaQuery.screen(minWidth: 640.px), [
       css('.story-featured').styles(
-        padding: Padding.all(36.px),
+        padding: Padding.all(32.px),
+      ),
+      css('.story-featured.has-thumb').styles(
+        flexDirection: .row,
+        alignItems: .center,
+        raw: {
+          'gap': '32px',
+        },
+      ),
+      css('.story-featured.has-thumb .story-thumb-wrap').styles(
+        raw: {
+          'flex': '0 0 264px',
+        },
+      ),
+      css('.story-row.has-thumb').styles(
+        flexDirection: .row,
+        alignItems: .center,
+        raw: {
+          'gap': '24px',
+        },
+      ),
+      css('.story-row.has-thumb .story-thumb-wrap').styles(
+        raw: {
+          'flex': '0 0 188px',
+        },
       ),
       css('.story-featured-title').styles(
-        fontSize: 32.px,
+        fontSize: 28.px,
       ),
     ]),
     css.media(MediaQuery.screen(minWidth: 900.px), [
