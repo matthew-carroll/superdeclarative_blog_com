@@ -1,6 +1,7 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../components/post_metadata.dart';
 import '../constants/links.dart';
 import '../constants/theme.dart';
 import '../models/post.dart';
@@ -32,6 +33,7 @@ class MusicVideoMakerPostPage extends StatelessComponent {
     final readingMinutes = estimateReadingMinutes(post.content);
 
     return section(classes: 'mvm-post-page', [
+      PostMetadata(post: post),
       // Dedicated Full-Bleed Modern Publishing × Dark AI Hero Section
       header(classes: 'mvm-post-hero', [
         div(classes: 'mvm-post-hero-aurora', []),

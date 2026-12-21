@@ -12,9 +12,12 @@ class BlogPost {
   final String title;
   final String date;
   final String excerpt;
+  final String? description;
   final String content;
   final List<BlogPostHeading> headings;
   final String? headerImage;
+  final String? socialImage;
+  final String? socialImageAlt;
   final bool draft;
 
   const BlogPost({
@@ -22,9 +25,12 @@ class BlogPost {
     required this.title,
     required this.date,
     required this.excerpt,
+    this.description,
     required this.content,
     required this.headings,
     this.headerImage,
+    this.socialImage,
+    this.socialImageAlt,
     this.draft = false,
   });
 

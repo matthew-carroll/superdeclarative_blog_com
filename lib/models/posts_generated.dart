@@ -7,7 +7,10 @@ List<BlogPost> get mockPosts => [
     title: 'Music Video Maker: Create YouTube Music Videos',
     date: 'December 20, 2026',
     excerpt: 'Quickly produce your YouTube vibe',
+    description: 'How I designed Music Video Maker, a Mac desktop app for producing looping YouTube background music videos with drag-and-drop playlists, energy curves, and direct YouTube publishing.',
     headerImage: '/images/music-video-maker-hero.webp',
+    socialImage: '/images/music-video-maker-social.png',
+    socialImageAlt: 'Music Video Maker: Create YouTube Music Videos — a Mac app with a vinyl turntable launch window, recent project cards, and an audio energy curve timeline.',
     content: '''<p>Background music videos are popular on YouTube. They feature a looping video combined with a playlist of songs. I\'m experimenting with creating these videos using AI generated songs.</p>
 <div class="mvm-video-embed">
 <iframe

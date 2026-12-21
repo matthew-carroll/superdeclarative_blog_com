@@ -20,7 +20,10 @@ void compilePosts() {
     String title = '';
     String date = '';
     String excerpt = '';
+    String? description;
     String? headerImage;
+    String? socialImage;
+    String? socialImageAlt;
     bool draft = false;
     final bodyLines = <String>[];
     
@@ -41,12 +44,21 @@ void compilePosts() {
           date = line.substring(5).trim();
         } else if (line.startsWith('excerpt:')) {
           excerpt = line.substring(8).trim();
+        } else if (line.startsWith('description:')) {
+          final val = line.substring(12).trim();
+          if (val.isNotEmpty) description = val;
         } else if (line.startsWith('image:')) {
           final val = line.substring(6).trim();
           if (val.isNotEmpty) headerImage = val;
         } else if (line.startsWith('headerImage:')) {
           final val = line.substring(12).trim();
           if (val.isNotEmpty) headerImage = val;
+        } else if (line.startsWith('socialImage:')) {
+          final val = line.substring(12).trim();
+          if (val.isNotEmpty) socialImage = val;
+        } else if (line.startsWith('socialImageAlt:')) {
+          final val = line.substring(15).trim();
+          if (val.isNotEmpty) socialImageAlt = val;
         } else if (line.startsWith('draft:')) {
           draft = line.substring(6).trim().toLowerCase() == 'true';
         }
@@ -80,7 +92,10 @@ void compilePosts() {
       date: date,
       publishedDate: parsePublicationDate(date),
       excerpt: excerpt,
+      description: description,
       headerImage: headerImage,
+      socialImage: socialImage,
+      socialImageAlt: socialImageAlt,
       draft: draft,
       htmlBodyWithIds: htmlBodyWithIds,
       headings: headings,
@@ -113,7 +128,10 @@ void compilePosts() {
     final escapedTitle = post.title.replaceAll("'", "\\'");
     final escapedDate = post.date.replaceAll("'", "\\'");
     final escapedExcerpt = post.excerpt.replaceAll("'", "\\'");
+    final escapedDescription = post.description?.replaceAll("'", "\\'");
     final escapedHeaderImage = post.headerImage?.replaceAll("'", "\\'");
+    final escapedSocialImage = post.socialImage?.replaceAll("'", "\\'");
+    final escapedSocialImageAlt = post.socialImageAlt?.replaceAll("'", "\\'");
     final escapedHtmlBody = post.htmlBodyWithIds.replaceAll("'", "\\'").replaceAll(r'$', '\\\$');
 
     buffer.writeln('  BlogPost(');
@@ -121,8 +139,17 @@ void compilePosts() {
     buffer.writeln('    title: \'$escapedTitle\',');
     buffer.writeln('    date: \'$escapedDate\',');
     buffer.writeln('    excerpt: \'$escapedExcerpt\',');
+    if (escapedDescription != null) {
+      buffer.writeln('    description: \'$escapedDescription\',');
+    }
     if (escapedHeaderImage != null) {
       buffer.writeln('    headerImage: \'$escapedHeaderImage\',');
+    }
+    if (escapedSocialImage != null) {
+      buffer.writeln('    socialImage: \'$escapedSocialImage\',');
+    }
+    if (escapedSocialImageAlt != null) {
+      buffer.writeln('    socialImageAlt: \'$escapedSocialImageAlt\',');
     }
     if (post.draft) {
       buffer.writeln('    draft: true,');
@@ -159,7 +186,10 @@ class _CompiledPost {
   final String date;
   final DateTime? publishedDate;
   final String excerpt;
+  final String? description;
   final String? headerImage;
+  final String? socialImage;
+  final String? socialImageAlt;
   final bool draft;
   final String htmlBodyWithIds;
   final List<_ParsedHeading> headings;
@@ -170,7 +200,10 @@ class _CompiledPost {
     required this.date,
     required this.publishedDate,
     required this.excerpt,
+    required this.description,
     required this.headerImage,
+    required this.socialImage,
+    required this.socialImageAlt,
     required this.draft,
     required this.htmlBodyWithIds,
     required this.headings,

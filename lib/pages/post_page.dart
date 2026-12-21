@@ -1,6 +1,7 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../components/post_metadata.dart';
 import '../constants/links.dart';
 import '../constants/theme.dart';
 import '../models/post.dart';
@@ -27,6 +28,7 @@ class PostPage extends StatelessComponent {
     final readingMinutes = estimateReadingMinutes(post.content);
 
     return section(classes: 'post-page', [
+      PostMetadata(post: post),
       // Dedicated Full-Bleed Modern Publishing × Dark AI Hero Section
       header(classes: 'post-hero', [
         div(classes: 'post-hero-aurora', []),
