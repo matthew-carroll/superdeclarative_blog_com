@@ -9,6 +9,12 @@ abstract final class SiteLinks {
 
   static const String linkedIn = 'https://www.linkedin.com/in/matt-carroll-product-engineer/';
 
+  /// GitHub Pages serves Jaspr's `<route>/index.html` directories with a 301
+  /// redirect to the trailing-slash URL, so canonical page paths must end in `/`.
+  static const String aboutPath = '/about/';
+
+  static String postPath(String postId) => '/post/$postId/';
+
   static String absoluteBlogUrl(String path) {
     if (path.startsWith('http://') || path.startsWith('https://')) {
       return path;

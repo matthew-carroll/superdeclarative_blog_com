@@ -1,6 +1,7 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../constants/links.dart';
 import '../constants/theme.dart';
 import '../models/post.dart';
 
@@ -22,6 +23,11 @@ class About extends StatelessComponent {
     );
 
     return section(classes: 'about-page', [
+      Document.head(
+        children: [
+          link(rel: 'canonical', href: SiteLinks.absoluteBlogUrl(SiteLinks.aboutPath)),
+        ],
+      ),
       header(classes: 'about-hero', [
         div(classes: 'about-hero-aurora', []),
         div(classes: 'about-hero-inner', [
