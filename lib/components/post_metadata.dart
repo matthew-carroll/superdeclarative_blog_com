@@ -15,7 +15,7 @@ class PostMetadata extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    final canonicalUrl = SiteLinks.absoluteBlogUrl('/post/${post.id}');
+    final canonicalUrl = SiteLinks.absoluteBlogUrl(SiteLinks.postPath(post.id));
     final metaDescription = (post.description != null && post.description!.isNotEmpty)
         ? post.description!
         : post.excerpt;

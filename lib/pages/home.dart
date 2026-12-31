@@ -16,6 +16,11 @@ class Home extends StatelessComponent {
     final recentPosts = blogPosts.isNotEmpty ? blogPosts.skip(1).toList() : <BlogPost>[];
 
     return section(classes: 'home-section', [
+      Document.head(
+        children: [
+          link(rel: 'canonical', href: SiteLinks.absoluteBlogUrl('/')),
+        ],
+      ),
       // Full-bleed Modern Publishing × Dark AI Hero Section
       header(classes: 'home-hero', [
         div(classes: 'hero-aurora', []),
@@ -50,7 +55,7 @@ class Home extends StatelessComponent {
       div(classes: 'home-feed', [
         if (featuredPost != null) ...[
           div(classes: 'feed-section-label', [.text('Latest')]),
-          a(href: '/post/${featuredPost.id}', classes: 'story-featured-link', [
+          a(href: SiteLinks.postPath(featuredPost.id), classes: 'story-featured-link', [
             article(
               classes: featuredPost.headerImage != null ? 'story-featured has-thumb' : 'story-featured',
               [
@@ -86,7 +91,7 @@ class Home extends StatelessComponent {
           div(classes: 'feed-section-label more-label', [.text('More product designs')]),
           div(classes: 'story-list', [
             for (final post in recentPosts)
-              a(href: '/post/${post.id}', classes: 'story-row-link', [
+              a(href: SiteLinks.postPath(post.id), classes: 'story-row-link', [
                 article(
                   classes: post.headerImage != null ? 'story-row has-thumb' : 'story-row',
                   [

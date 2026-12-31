@@ -87,7 +87,7 @@ class PostPage extends StatelessComponent {
                   li(classes: 'toc-item level-${heading.level}', [
                     a(
                       href:
-                          '/post/${post.id}#${heading.text.toLowerCase().replaceAll(RegExp(r'[^a-z0-9 ]'), '').replaceAll(" ", "-")}',
+                          '${SiteLinks.postPath(post.id)}#${heading.text.toLowerCase().replaceAll(RegExp(r'[^a-z0-9 ]'), '').replaceAll(" ", "-")}',
                       [.text(heading.text)],
                     ),
                   ]),

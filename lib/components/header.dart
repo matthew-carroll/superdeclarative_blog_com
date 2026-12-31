@@ -64,8 +64,8 @@ class Header extends StatelessComponent {
                 Link(to: '/', child: .text('Product Designs')),
               ],
             ),
-            div(classes: activePath == '/about' ? 'nav-item active' : 'nav-item', [
-              Link(to: '/about', child: .text('About')),
+            div(classes: activePath == '/about' || activePath == SiteLinks.aboutPath ? 'nav-item active' : 'nav-item', [
+              Link(to: SiteLinks.aboutPath, child: .text('About')),
             ]),
           ]),
           // The theme script in main.server.dart keeps the selected option up to date.
